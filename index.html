@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF--8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umeed Foundation | A Youth-Led Movement for Mother Earth</title>
+    <link rel="icon" href="/logo.png" type="image/jpeg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden; /* Fix horizontal scroll issue */
+        }
+        #header {
+            transition: top 0.3s ease-in-out;
+        }
+        .hero-video-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100;
+            transform: translateX(-50%) translateY(-50%);
+            background-size: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .about-hero-bg {
+             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x1080/a6d06f/ffffff?text=About+Us');
+            background-size: cover;
+            background-position: center;
+        }
+        .team-hero-bg {
+             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x1080/008136/ffffff?text=Our+Team');
+            background-size: cover;
+            background-position: center;
+        }
+        .events-hero-bg {
+             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x1080/83d0f3/ffffff?text=Our+Events');
+            background-size: cover;
+            background-position: center;
+        }
+        .programmes-hero-bg {
+             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x1080/a6d06f/ffffff?text=Our+Programmes');
+            background-size: cover;
+            background-position: center;
+        }
+        .contact-hero-bg {
+             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x1080/008136/ffffff?text=Contact+Us');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-link.active {
+            color: #008136;
+            font-weight: 600;
+        }
+        .hidden-page {
+            display: none;
+        }
+        .section-bg-graphic {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a6d06f' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        /* Scroll to top button */
+        #scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #008136;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+            transform: translateY(20px);
+            z-index: 30;
+        }
+        #scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* New Preloader Styles */
+        @keyframes preloader-logo-animation {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                filter: brightness(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                filter: brightness(1.05);
+            }
+        }
+
+        @keyframes loading-text-animation {
+            0%, 100% {
+                opacity: 0.6;
+                transform: translateY(0px);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-5px);
+            }
+        }
+
+        #preloader {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0fff4; /* Light green background */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23a6d06f' fill-opacity='0.1'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0V5h6zm10 0h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H6v-1h9v-9H6v-1h9v-9H6v-1h9v-9H6v-1h9v-9H6v-1h9v-9H6v-1h9v-9H6v-1h9v-9H6V5zm10 0h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H16v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5zm10 0h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H26v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5zm10 0h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H36v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5zm10 0h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H46v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5zm10 0h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H56v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5zm10 0h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H66v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5zm10 0h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H76v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5zm10 0h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H86v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9v-1h9v-9h-9V5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            transition: opacity 0.75s ease-in-out, visibility 0s 0.75s;
+        }
+        
+        #preloader .preloader-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 10rem; /* 160px */
+            animation: preloader-logo-animation 2.5s infinite ease-in-out;
+            transition: opacity 0.5s ease;
+        }
+
+        #preloader .loading-text {
+            animation: loading-text-animation 2.5s infinite ease-in-out;
+            transition: opacity 0.5s ease;
+        }
+
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        #preloader.loaded .preloader-logo,
+        #preloader.loaded .loading-text {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-700">
+
+    <!-- Pre-loader -->
+    <div id="preloader" class="fixed inset-0 z-[100]">
+        <img src="/logo.png" alt="Umeed Foundation Logo" class="preloader-logo">
+        <p class="loading-text absolute top-1/2 left-1/2-translate-x-1/2 mt-24 text-lg text-[#008136] font-semibold">Preparing a Greener World...</p>
+    </div>
+    
+    <!-- Header -->
+    <header id="header" class="bg-white shadow-md fixed w-full z-40">
+        <nav class="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
+            <a href="#home" class="nav-link">
+                <img src="/logo.png" alt="Umeed Foundation Logo" class="h-16 md:h-20">
+            </a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+                <a href="#mission" class="nav-link">Our Mission</a>
+                <!-- Programmes Dropdown -->
+                <div class="relative" id="programmes-dropdown-container">
+                    <button id="programmes-dropdown-btn" class="nav-link flex items-center">
+                        Programmes
+                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </button>
+                    <div id="programmes-dropdown" class="absolute hidden bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                        <a href="https://swah.org.in/" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Swaha Umeed</a>
+                        <a href="#umeed-gurukul" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 nav-link-btn">Umeed Gurukul</a>
+                    </div>
+                </div>
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#contact" class="nav-link">Contact Us</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden">
+                <i class="fas fa-bars fa-lg text-[#008136]"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <a href="#home" class="block py-3 px-6 text-gray-700 hover:bg-gray-50 nav-link active">Home</a>
+            <a href="#about" class="block py-3 px-6 text-gray-700 hover:bg-gray-50 nav-link">About Us</a>
+            <a href="#mission" class="block py-3 px-6 text-gray-700 hover:bg-gray-50 nav-link">Our Mission</a>
+            <div>
+                <button id="mobile-programmes-btn" class="w-full text-left py-3 px-6 text-gray-700 hover:bg-gray-50 flex justify-between items-center">
+                    <span>Programmes</span>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="mobile-programmes-submenu" class="hidden pl-8">
+                    <a href="https://swah.org.in/" target="_blank" rel="noopener noreferrer" class="block py-2 px-4 text-gray-600 hover:bg-gray-50">Swaha Umeed</a>
+                    <a href="#umeed-gurukul" class="block py-2 px-4 text-gray-600 hover:bg-gray-50 nav-link-btn">Umeed Gurukul</a>
+                </div>
+            </div>
+            <a href="#events" class="block py-3 px-6 text-gray-700 hover:bg-gray-50 nav-link">Events</a>
+            <a href="#gallery" class="block py-3 px-6 text-gray-700 hover:bg-gray-50 nav-link">Gallery</a>
+            <a href="#contact" class="block py-3 px-6 text-gray-700 hover:bg-gray-50 nav-link">Contact Us</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page-content">
+            <!-- Hero Section with Video -->
+            <section class="hero-video-container text-white flex items-center">
+                <div class="hero-overlay"></div>
+                <video playsinline autoplay muted loop id="hero-video">
+                    <source src="/herovid.mp4" type="video/mp4">
+                </video>
+                <div class="hero-content container mx-auto px-6 text-center">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-4" data-aos="fade-down">A Youth-Led Movement</h1>
+                    <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">We are a community united by a single mission: to protect, restore, and inspire a sustainable future for our planet.</p>
+                    <a href="#contact" class="bg-[#008136] hover:bg-green-800 text-white font-bold py-3 px-8 rounded-full transition duration-300 nav-link-btn" data-aos="zoom-in" data-aos-delay="400">Join The Movement</a>
+                </div>
+            </section>
+
+            <!-- Introduction -->
+            <section class="py-16 md:py-20 bg-gray-50">
+                <div class="container mx-auto px-4 md:px-6 text-center" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Welcome to Umeed Foundation</h2>
+                    <p class="text-base md:text-lg text-gray-600 max-w-4xl mx-auto">We’re not just a team; we are a movement. A collective of passionate individuals dedicated to creating tangible environmental change. We believe that by working together, we can turn the tide and build a healthier, more sustainable world for generations to come.</p>
+                </div>
+            </section>
+            
+            <!-- What We Do Section -->
+            <section class="py-16 md:py-20">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800">What We Do</h2>
+                        <p class="text-gray-600 mt-2">Our work is focused on three key areas of action.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-t-4 border-[#A6D06F]" data-aos="zoom-in-up">
+                             <i class="fas fa-trash-alt text-4xl text-[#008136] mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Cleanliness Drives</h3>
+                            <p class="text-gray-600">Organizing large-scale cleanups of public spaces, rivers, and natural habitats to combat pollution.</p>
+                        </div>
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-t-4 border-[#008136]" data-aos="zoom-in-up" data-aos-delay="200">
+                           <i class="fas fa-tree text-4xl text-[#008136] mb-4"></i>
+                           <h3 class="text-xl font-bold text-gray-800 mb-2">Plantation Initiatives</h3>
+                           <p class="text-gray-600">Reforesting barren lands and increasing green cover in urban areas to fight climate change.</p>
+                        </div>
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-t-4 border-[#83D0F3]" data-aos="zoom-in-up" data-aos-delay="400">
+                            <i class="fas fa-school text-4xl text-[#008136] mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Awareness Campaigns</h3>
+                            <p class="text-gray-600">Educating communities, especially youth, about environmental issues and sustainable practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Impact -->
+            <section class="py-16 md:py-20 section-bg-graphic" id="impact-section">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800">Our Impact in Numbers</h2>
+                        <p class="text-gray-600 mt-2">The collective effort of our community is making a real difference.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up">
+                            <div class="text-4xl sm:text-5xl font-bold text-[#008136] mb-2 impact-number" data-target="40">0+</div>
+                            <div class="text-lg md:text-xl font-semibold text-gray-700">Cities United</div>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                            <div class="text-4xl sm:text-5xl font-bold text-[#008136] mb-2 impact-number" data-target="4018754">0+</div>
+                            <div class="text-lg md:text-xl font-semibold text-gray-700">KG of Waste Cleaned</div>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                            <div class="text-4xl sm:text-5xl font-bold text-[#008136] mb-2 impact-number" data-target="10000">0+</div>
+                            <div class="text-lg md:text-xl font-semibold text-gray-700">Happy Volunteers</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission Snippet -->
+            <section class="py-16 md:py-20 bg-[#F0FFF4]">
+                <div class="container mx-auto px-4 md:px-6 flex flex-wrap items-center">
+                    <div class="w-full md:w-1/2" data-aos="fade-right">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Our Mission is Clear</h2>
+                        <p class="text-base md:text-lg text-gray-600 mb-6">With every sapling planted and every piece of waste collected, we are working towards a healthier planet. Our mission is built on three core pillars:</p>
+                        <ul class="space-y-4 mb-8">
+                           <li class="flex items-start"><i class="fas fa-shield-alt text-[#008136] mt-1 mr-3"></i><span><strong class="font-semibold">Protect:</strong> Safeguard our ecosystems and biodiversity from harm.</span></li>
+                           <li class="flex items-start"><i class="fas fa-recycle text-[#008136] mt-1 mr-3"></i><span><strong class="font-semibold">Restore:</strong> Revitalize degraded environments through community action.</span></li>
+                           <li class="flex items-start"><i class="fas fa-bullhorn text-[#008136] mt-1 mr-3"></i><span><strong class="font-semibold">Inspire:</strong> Educate and empower communities to become stewards of the Earth.</span></li>
+                        </ul>
+                        <a href="#mission" class="nav-link-btn bg-[#83D0F3] hover:bg-blue-400 text-gray-800 font-bold py-3 px-8 rounded-full transition duration-300">Learn More About Our Mission</a>
+                    </div>
+                     <div class="w-full md:w-1/2 p-4 md:p-8" data-aos="fade-left">
+                        <img src="/clealinessDrive.JPG" alt="Mission Image" class="rounded-2xl shadow-2xl w-full">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Recent Events -->
+            <section class="py-16 md:py-20">
+                <div class="container mx-auto px-4 md:px-6">
+                     <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800">Recent Events & Programmes</h2>
+                        <p class="text-gray-600 mt-2">See our community in action. Here's a glimpse of what we've been up to.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300" data-aos="zoom-in-up">
+                            <img src="https://placehold.co/400x300/83d0f3/ffffff?text=Event+1" class="w-full h-48 object-cover" alt="Plantation Drive">
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-2">Plantation with St. Mark's</h3>
+                                <p class="text-gray-600 text-sm">A successful plantation drive in collaboration with the Ecology Club of St. Mark's World School.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300" data-aos="zoom-in-up" data-aos-delay="100">
+                            <img src="https://placehold.co/400x300/a6d06f/ffffff?text=Event+2" class="w-full h-48 object-cover" alt="Ek Ped Maa ke naam">
+                             <div class="p-6">
+                                <h3 class="font-bold text-lg mb-2">"Ek Ped Maa ke naam"</h3>
+                                <p class="text-gray-600 text-sm">Cleanliness & Plantation Drive with 𝗝𝗪𝗜𝗟 and St. Marks World School.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300" data-aos="zoom-in-up" data-aos-delay="200">
+                           <img src="https://placehold.co/400x300/83d0f3/ffffff?text=Event+3" class="w-full h-48 object-cover" alt="Delhi Police Partnership">
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-2">Drive with Delhi Police</h3>
+                                <p class="text-gray-600 text-sm">A beautification and cleanliness awareness drive in partnership with Delhi Police.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300" data-aos="zoom-in-up" data-aos-delay="300">
+                           <img src="https://placehold.co/400x300/a6d06f/ffffff?text=Event+4" class="w-full h-48 object-cover" alt="Aditya Birla Capital Partnership">
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-2">Drive in Rishikesh</h3>
+                                <p class="text-gray-600 text-sm">Cleanliness Drive with Aditya Birla Capital in the serene city of Rishikesh.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Testimonials -->
+            <section class="py-16 md:py-20 bg-gray-50">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800">Voices of Our Volunteers</h2>
+                        <p class="text-gray-600 mt-2">Hear what our community members have to say.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                        <!-- Testimonial 1 -->
+                        <div class="relative rounded-2xl shadow-xl overflow-hidden text-white" data-aos="fade-up" style="min-height: 480px;">
+                            <img src="/rasotgi.jpg" alt="Nandni Rastogi" class="absolute inset-0 w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-60 flex flex-col justify-end p-6 md:p-8">
+                                <p class="text-base italic mb-4 leading-relaxed">"I joined Umeed Foundation in October 2024 as a volunteer and found not just purpose, but a creative family. From painting wall murals and conducting surveys to managing social media and editing videos, every experience shaped me deeply. I’m still proud to be a part of Umeed... It’s more than just volunteering — it’s belonging ✨"</p>
+                                <div>
+                                    <p class="font-bold text-lg">Nandni Rastogi</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 2 -->
+                         <div class="relative rounded-2xl shadow-xl overflow-hidden text-white" data-aos="fade-up" data-aos-delay="200" style="min-height: 480px;">
+                            <img src="/vishal.jpeg" alt="Vishal" class="absolute inset-0 w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-60 flex flex-col justify-end p-6 md:p-8">
+                                <p class="text-base italic mb-4 leading-relaxed">"Volunteering with Umeed Foundation has been a truly rewarding experience. Being part of initiatives that support both the environment and society has deepened my sense of responsibility and purpose... Umeed has not only helped me grow personally but has also inspired me to continue giving back to the community."</p>
+                                <div>
+                                    <p class="font-bold text-lg">Vishal</p>
+                                    <p class="text-sm opacity-80">Volunteer, Umeed Foundation</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="relative rounded-2xl shadow-xl overflow-hidden text-white" data-aos="fade-up" style="min-height: 480px;">
+                            <img src="/dheeresh.jpeg" alt="Dheeresh K. Dwivedi" class="absolute inset-0 w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-60 flex flex-col justify-end p-6 md:p-8">
+                                <p class="text-base italic mb-4 leading-relaxed">"As someone who has spent years in the legal profession, I often deal with the complexities of life from a distance. But Umeed brings me face-to-face with something far more raw and real — the unfiltered joy, curiosity, and resilience of children... It’s not just volunteering — it’s rediscovering purpose. I’m grateful to be here.”"</p>
+                                <div>
+                                    <p class="font-bold text-lg">Dheeresh K. Dwivedi</p>
+                                    <p class="text-sm opacity-80">Advocate, Delhi High Court</p>
+                                </div>
+                            </div>
+                        </div>
+                         <!-- Testimonial 4 -->
+                        <div class="relative rounded-2xl shadow-xl overflow-hidden text-white" data-aos="fade-up" data-aos-delay="200" style="min-height: 480px;">
+                            <img src="/mehek.jpeg" alt="Mehak Asodia" class="absolute inset-0 w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-60 flex flex-col justify-end p-6 md:p-8">
+                                <p class="text-base italic mb-4 leading-relaxed">"Umeed Foundation isn't just an organization I'm part of; it's a family. From the moment I joined, I felt a sense of belonging and purpose... I've learned invaluable skills, built lasting friendships, and discovered a strength I didn't know I had. Umeed is more than just a place to volunteer; it's a community that inspires and uplifts everyone."</p>
+                                <div>
+                                    <p class="font-bold text-lg">Mehak Asodia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+             <!-- Call to Action -->
+            <section class="py-16 md:py-20 bg-[#008136] text-white">
+                <div class="container mx-auto px-4 md:px-6 text-center" data-aos="zoom-in">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4">Ready to Make a Difference?</h2>
+                    <p class="text-lg mb-8 max-w-2xl mx-auto">You have the power to create a lasting impact. Join us as a volunteer. Every action counts.</p>
+                    <div class="flex justify-center">
+                         <a href="https://forms.google.com" target="_blank" class="bg-white text-[#008136] font-bold py-3 px-8 rounded-full transition duration-300 hover:bg-gray-200">Volunteer Now</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Us Page -->
+        <div id="about-page" class="page-content hidden-page">
+            <section class="about-hero-bg text-white h-[50vh] md:h-[60vh] flex items-center">
+                <div class="container mx-auto px-4 md:px-6 text-center" data-aos="zoom-in">
+                    <h1 class="text-4xl md:text-5xl font-bold">About Umeed Foundation</h1>
+                    <p class="text-lg md:text-xl mt-4">A story of hope, action, and community.</p>
+                </div>
+            </section>
+            <section class="py-16 md:py-20 bg-gray-50">
+                <div class="container mx-auto px-4 md:px-6">
+
+                    <!-- Section 1: Our Genesis -->
+                    <div class="text-center mb-16 md:mb-20" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-[#008136] mb-4">Our Genesis</h2>
+                        <p class="text-gray-600 max-w-4xl mx-auto">Umeed Foundation began not in a boardroom, but on the streets of our city. It started as a simple idea among a small group of friends deeply concerned by the visible environmental degradation around them. What sparked as a weekend cleanup drive quickly caught fire, fueled by the passion of youth who wanted to be the change, not just wait for it. This organic, ground-up movement is the heart of our story—a testament to the power of collective action and the unwavering belief that we can create a greener, cleaner future together.</p>
+                    </div>
+
+                    <!-- Section 2: Our Philosophy -->
+                    <div class="flex flex-wrap items-center mb-16 md:mb-20">
+                        <div class="w-full md:w-1/2 p-4" data-aos="fade-right">
+                             <img src="https://placehold.co/600x400/a6d06f/ffffff?text=Our+Philosophy" alt="Our Philosophy" class="rounded-2xl shadow-2xl w-full">
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:pl-10" data-aos="fade-left">
+                            <h2 class="text-3xl sm:text-4xl font-bold text-[#008136] mb-4">Our Philosophy</h2>
+                            <p class="text-gray-600 mb-4">We operate on a simple yet profound philosophy: 'Be the solution'. We believe that environmental responsibility is not a burden, but a shared privilege. Our approach is hands-on and community-centric. We don’t just point out problems; we roll up our sleeves and solve them. We foster a culture of ownership, where every volunteer feels a personal connection to the cause and understands that their contribution, no matter how small, creates a ripple of positive change.</p>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Vision and Mission -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 mb-16 md:mb-20" data-aos="fade-up">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 text-center">
+                            <div data-aos="fade-right" data-aos-delay="200">
+                                <h3 class="text-2xl font-bold text-[#008136] mb-3">Our Vision</h3>
+                                <p class="text-gray-600">To cultivate a world where humanity and nature coexist in perfect harmony, where every individual is an empowered steward of the environment, ensuring a sustainable and thriving planet for generations to come.</p>
+                            </div>
+                            <div data-aos="fade-left" data-aos-delay="200">
+                                <h3 class="text-2xl font-bold text-[#008136] mb-3">Our Mission</h3>
+                                <p class="text-gray-600">To Protect, Restore, and Inspire. We actively protect our ecosystems, restore degraded environments through decisive community action, and inspire a global movement of environmental consciousness through education and empowerment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Section 4: Our Approach -->
+                     <div class="flex flex-wrap items-center flex-row-reverse mb-16 md:mb-20">
+                        <div class="w-full md:w-1/2 p-4" data-aos="fade-left">
+                             <img src="https://placehold.co/600x400/83d0f3/ffffff?text=Our+Approach" alt="Our Approach" class="rounded-2xl shadow-2xl w-full">
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:pr-10" data-aos="fade-right">
+                            <h2 class="text-3xl sm:text-4xl font-bold text-[#008136] mb-4">Our Approach</h2>
+                            <p class="text-gray-600 mb-4">Action is our language. We achieve our goals through a three-pronged approach:</p>
+                             <ul class="space-y-3 text-gray-600">
+                                <li class="flex items-start"><i class="fas fa-users text-[#008136] mt-1 mr-3"></i><span><strong>Community Mobilization:</strong> Engaging local citizens to take ownership of their environment through inclusive events.</span></li>
+                                <li class="flex items-start"><i class="fas fa-handshake text-[#008136] mt-1 mr-3"></i><span><strong>Strategic Partnerships:</strong> Collaborating with schools, corporations, and government bodies to amplify our impact and reach.</span></li>
+                                <li class="flex items-start"><i class="fas fa-lightbulb text-[#008136] mt-1 mr-3"></i><span><strong>Education & Advocacy:</strong> Running powerful campaigns and workshops that transform awareness into sustainable habits.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: The Umeed Family -->
+                    <div class="text-center mt-10" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-[#008136] mb-4">The Umeed Family</h2>
+                        <p class="text-gray-600 max-w-4xl mx-auto">Umeed Foundation is more than an organization; it's a family. A growing community of thousands of volunteers—students, professionals, and citizens from all walks of life—bound by a shared passion. This collective energy is our greatest asset, proving that hope ('Umeed') when combined with action, is the most powerful force for change.</p>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+        
+      
+
+        <!-- Our Mission Page -->
+        <div id="mission-page" class="page-content hidden-page">
+            <section class="py-16 md:py-20">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center mb-16" data-aos="fade-up">
+                        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Our Three Pillars of Action</h1>
+                        <p class="text-lg text-gray-600 mt-2">Protect. Restore. Inspire. This is the core of everything we do.</p>
+                    </div>
+                    <div class="space-y-16">
+                        <div class="flex flex-wrap items-center">
+                            <div class="w-full md:w-5/12 p-4 md:p-6" data-aos="fade-right"><img src="https://placehold.co/500x350/008136/ffffff?text=Protect" class="rounded-2xl shadow-xl w-full"></div>
+                            <div class="w-full md:w-7/12 p-4 md:p-6 md:pl-10" data-aos="fade-left">
+                                <h2 class="text-3xl sm:text-4xl font-bold text-[#008136] mb-3">1. Protect</h2>
+                                <p class="text-gray-600">We actively work to protect our natural habitats from further degradation. This includes advocating for stricter anti-pollution policies, organizing mass awareness campaigns about the dangers of single-use plastic, and collaborating with local communities to conserve fragile ecosystems like wetlands, forests, and coastlines. Our goal is to be the guardians of our planet's precious biodiversity.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center flex-row-reverse">
+                            <div class="w-full md:w-5/12 p-4 md:p-6" data-aos="fade-left"><img src="https://placehold.co/500x350/a6d06f/ffffff?text=Restore" class="rounded-2xl shadow-xl w-full"></div>
+                            <div class="w-full md:w-7/12 p-4 md:p-6 md:pr-10" data-aos="fade-right">
+                                <h2 class="text-3xl sm:text-4xl font-bold text-[#008136] mb-3">2. Restore</h2>
+                                <p class="text-gray-600">Restoration is at the heart of our on-ground efforts. Through massive cleanliness drives, we remove tonnes of waste from public spaces, rivers, and coastal areas, often restoring them to their natural beauty. Our large-scale plantation drives, tailored to local climates with native species, help reforest barren lands, combat soil erosion, improve air quality, and recreate vital habitats for wildlife.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center">
+                            <div class="w-full md:w-5/12 p-4 md:p-6" data-aos="fade-right"><img src="https://placehold.co/500x350/83d0f3/ffffff?text=Inspire" class="rounded-2xl shadow-xl w-full"></div>
+                            <div class="w-full md:w-7/12 p-4 md:p-6 md:pl-10" data-aos="fade-left">
+                                <h2 class="text-3xl sm:text-4xl font-bold text-[#008136] mb-3">3. Inspire</h2>
+                                <p class="text-gray-600">We believe lasting change begins with education and inspiration. We conduct interactive workshops in schools, colleges, and corporate offices to inspire a new generation of environmental leaders. By leveraging social media and community events to share our stories and successes, we aim to motivate individuals and organizations to join the movement for a sustainable future and make conscious choices in their daily lives.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Umeed Gurukul Page -->
+        <div id="umeed-gurukul-page" class="page-content hidden-page">
+            <section class="programmes-hero-bg text-white h-[50vh] md:h-[60vh] flex items-center">
+                <div class="container mx-auto px-4 md:px-6 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold">Umeed Gurukul</h1>
+                    <p class="text-lg md:text-xl mt-4">Empowering communities for a better tomorrow.</p>
+                </div>
+            </section>
+             <section class="py-16 md:py-20">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800">Our Community Initiatives</h2>
+                        <p class="text-gray-600 mt-2">Fostering change through education and empowerment.</p>
+                    </div>
+                     <!-- Add content for Umeed Gurukul here -->
+                    <div class="space-y-8">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up">
+                            <h3 class="text-2xl font-bold text-[#008136]">Educational Workshops</h3>
+                            <p class="text-gray-600 mt-2">Conducting workshops in schools and colleges to raise awareness about environmental issues and inspire the next generation of eco-warriors.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up">
+                            <h3 class="text-2xl font-bold text-[#008136]">Community Awareness Campaigns</h3>
+                            <p class="text-gray-600 mt-2">Engaging with local communities to promote sustainable practices like waste segregation, recycling, and water conservation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- Events Page -->
+        <div id="events-page" class="page-content hidden-page">
+            <section class="events-hero-bg text-white h-[50vh] md:h-[60vh] flex items-center">
+                <div class="container mx-auto px-4 md:px-6 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold">Events & Programmes</h1>
+                    <p class="text-lg md:text-xl mt-4">Join us in our next initiative and be the change.</p>
+                </div>
+            </section>
+
+             <section class="py-16 md:py-20">
+                <div class="container mx-auto px-4 md:px-6">
+                     <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-800">Our Past Initiatives</h2>
+                        <p class="text-gray-600 mt-2">A look back at the impactful events that have shaped our journey.</p>
+                    </div>
+                    <div class="space-y-12">
+                        <!-- Event 1 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-wrap items-center" data-aos="fade-right">
+                           <div class="w-full md:w-1/3"><img src="/gurukul15august.jpg" class="rounded-lg w-full"></div>
+                           <div class="w-full md:w-2/3 md:pl-8 mt-6 md:mt-0">
+                               <h3 class="text-2xl font-bold text-[#008136]">Plantation Drive with St. Mark's World School</h3>
+                               <p class="text-gray-600 mt-2">In a vibrant collaboration with the Ecology Club, we planted over 500 saplings, fostering a greener campus and educating students on the importance of trees for our urban ecosystem.</p>
+                           </div>
+                        </div>
+                        <!-- Event 2 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-wrap flex-row-reverse items-center" data-aos="fade-left">
+                           <div class="w-full md:w-1/3"><img src="/clealinessDrive.JPG" class="rounded-lg w-full"></div>
+                           <div class="w-full md:w-2/3 md:pr-8 mt-6 md:mt-0">
+                               <h3 class="text-2xl font-bold text-[#008136]">"Ek Ped Maa ke naam" with 𝗝𝗪𝗜𝗟</h3>
+                               <p class="text-gray-600 mt-2">This special cleanliness and plantation drive was a tribute to mothers and Mother Earth. We cleaned a community park and planted fruit trees, creating a beautiful space for families to enjoy.</p>
+                           </div>
+                        </div>
+                         <!-- Event 3 -->
+                         <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-wrap items-center" data-aos="fade-right">
+                           <div class="w-full md:w-1/3"><img src="/clothesDistribution.JPG" class="rounded-lg w-full"></div>
+                           <div class="w-full md:w-2/3 md:pl-8 mt-6 md:mt-0">
+                               <h3 class="text-2xl font-bold text-[#008136]">Beautification Drive with Delhi Police</h3>
+                               <p class="text-gray-600 mt-2">Partnering with Delhi Police, we undertook a mission to beautify public spaces and raise awareness about cleanliness. This initiative strengthened community bonds and promoted civic responsibility.</p>
+                           </div>
+                        </div>
+                         <!-- Event 4 -->
+                         <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-wrap flex-row-reverse items-center" data-aos="fade-left">
+                           <div class="w-full md:w-1/3"><img src="/clealinessDrive.JPG" class="rounded-lg w-full"></div>
+                           <div class="w-full md:w-2/3 md:pr-8 mt-6 md:mt-0">
+                               <h3 class="text-2xl font-bold text-[#008136]">Cleanliness Drive in Rishikesh with Aditya Birla Capital</h3>
+                               <p class="text-gray-600 mt-2">We took our mission to the sacred banks of Rishikesh. In collaboration with Aditya Birla Capital, our volunteers worked tirelessly to clean the riverbanks, preserving the natural beauty of this spiritual city.</p>
+                           </div>
+                        </div>
+                        <!-- Event 5 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-wrap items-center" data-aos="fade-right">
+                           <div class="w-full md:w-1/3"><img src="/clothesDistribution.JPG" class="rounded-lg w-full"></div>
+                           <div class="w-full md:w-2/3 md:pl-8 mt-6 md:mt-0">
+                               <h3 class="text-2xl font-bold text-[#008136]">Mumbai Coastal Cleanup</h3>
+                               <p class="text-gray-600 mt-2">Our team and volunteers tackled plastic pollution head-on during a massive cleanup drive across several Mumbai beaches, removing over 10,000 kg of waste in a single day.</p>
+                           </div>
+                        </div>
+                        <!-- Event 6 -->
+
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Gallery Page -->
+        <div id="gallery-page" class="page-content hidden-page">
+            <section class="py-16 md:py-20 bg-gray-50">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center mb-16" data-aos="fade-up">
+                        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Our Gallery</h1>
+                        <p class="text-lg text-gray-600 mt-2">A picture is worth a thousand words. Explore moments from our journey.</p>
+                    </div>
+                     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in"><img src="https://placehold.co/500x500/008136/ffffff?text=Gallery+1" alt="gallery image 1" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="50"><img src="https://placehold.co/500x500/a6d06f/ffffff?text=Gallery+2" alt="gallery image 2" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="100"><img src="https://placehold.co/500x500/83d0f3/ffffff?text=Gallery+3" alt="gallery image 3" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="150"><img src="https://placehold.co/500x500/008136/ffffff?text=Gallery+4" alt="gallery image 4" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md col-span-2" data-aos="zoom-in" data-aos-delay="200"><img src="https://placehold.co/1000x500/a6d06f/ffffff?text=Gallery+5" alt="gallery image 5" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="250"><img src="https://placehold.co/500x500/83d0f3/ffffff?text=Gallery+6" alt="gallery image 6" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="300"><img src="https://placehold.co/500x500/008136/ffffff?text=Gallery+7" alt="gallery image 7" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="350"><img src="https://placehold.co/500x500/a6d06f/ffffff?text=Gallery+8" alt="gallery image 8" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                        <div class="overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="400"><img src="https://placehold.co/500x500/83d0f3/ffffff?text=Gallery+9" alt="gallery image 9" class="w-full h-full object-cover transform hover:scale-105 transition duration-300"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Us Page -->
+        <div id="contact-page" class="page-content hidden-page">
+            <section class="contact-hero-bg text-white h-[50vh] md:h-[60vh] flex items-center">
+                <div class="container mx-auto px-4 md:px-6 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold">Get In Touch</h1>
+                    <p class="text-lg md:text-xl mt-4">We'd love to hear from you. Let's connect and create change together.</p>
+                </div>
+            </section>
+            <section class="py-16 md:py-20">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="flex flex-wrap -mx-4">
+                        <div class="w-full lg:w-1/2 px-4 mb-12 lg:mb-0" data-aos="fade-right">
+                            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl h-full">
+                                <h2 class="text-2xl font-bold text-[#008136] mb-6">Send us a Message</h2>
+                                <form action="#" method="POST">
+                                    <div class="mb-4">
+                                        <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
+                                        <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A6D06F]">
+                                    </div>
+                                     <div class="mb-4">
+                                        <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                        <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A6D06F]">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                        <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#A6D06F]"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full bg-[#008136] text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-800 transition duration-300">Submit</button>
+                                </form>
+                            </div>
+                        </div>
+
+                         <div class="w-full lg:w-1/2 px-4" data-aos="fade-left">
+                            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl mb-8">
+                                <h2 class="text-2xl font-bold text-[#008136] mb-6">Contact Information</h2>
+                                <div class="space-y-4 text-gray-600">
+                                    <p class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-4 text-[#008136]"></i><span>D-333, Block D, Shakurpur Colony, Shakurpur, Delhi, 110034</span></p>
+                                    <p class="flex items-start"><i class="fas fa-phone-alt mt-1 mr-4 text-[#008136]"></i><span>+91 87003 91439</span></p>
+                                    <p class="flex items-start"><i class="fas fa-envelope mt-1 mr-4 text-[#008136]"></i><span>umeedfoundation076@gmail.com</span></p>
+                                </div>
+                                <div class="mt-6 pt-6 border-t border-gray-200 flex space-x-4">
+                                    <a href="http://instagram.com/umeed.foundationn/?hl=en" target="_blank" class="text-gray-500 hover:text-[#008136]"><i class="fab fa-instagram fa-2x"></i></a>
+                                    <a href="https://www.linkedin.com/company/umeed-foundation-official/posts/?feedView=all&viewAsMember=true" target="_blank" class="text-gray-500 hover:text-[#008136]"><i class="fab fa-linkedin fa-2x"></i></a>
+                                </div>
+                            </div>
+                             <div class="rounded-2xl shadow-xl overflow-hidden h-96">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.038125433604!2d77.14207867540995!3d28.688537075628525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03dd46733c39%3A0x634a5f6c810452f3!2sD-333%2C%20Block%20D%2C%20Shakurpur%20Colony%2C%20Shakurpur%2C%20Delhi%2C%20110034!5e0!3m2!1sen!2sin!4v1721110000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <div id="scroll-to-top" class="shadow-lg">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:text-left text-center">
+                <div class="flex flex-col items-center md:items-start">
+                    <img src="/logo.png" alt="Umeed Foundation Logo" class="h-20 mb-4">
+                    <p class="text-gray-400">A Youth-Led Movement for Mother Earth. Protect. Restore. Inspire.</p>
+                     <div class="mt-4 flex space-x-4">
+                        <a href="http://instagram.com/umeed.foundationn/?hl=en" target="_blank" class="hover:text-[#A6D06F]"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://www.linkedin.com/company/umeed-foundation-official/posts/?feedView=all&viewAsMember=true" target="_blank" class="hover:text-[#A6D06F]"><i class="fab fa-linkedin fa-2x"></i></a>
+                     </div>
+                </div>
+                <div>
+                     <h3 class="font-semibold mb-4">Quick Links</h3>
+                     <ul class="space-y-2 text-gray-400">
+                         <li><a href="#about" class="hover:text-white nav-link-btn">About Us</a></li>
+                         <li><a href="#events" class="hover:text-white nav-link-btn">Events</a></li>
+                         <li><a href="#contact" class="hover:text-white nav-link-btn">Contact</a></li>
+                         <li><a href="https://forms.google.com" target="_blank" class="hover:text-white">Volunteer</a></li>
+                     </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Contact Us</h3>
+                     <div class="space-y-3 text-gray-400">
+                        <p class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 flex-shrink-0"></i><span>D-333, Block D, Shakurpur Colony, Shakurpur, Delhi, 110034</span></p>
+                        <p class="flex items-start"><i class="fas fa-phone-alt mt-1 mr-3"></i><span>+91 87003 91439</span></p>
+                        <p class="flex items-start"><i class="fas fa-envelope mt-1 mr-3"></i><span>umeedfoundation076@gmail.com</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <div class="rounded-lg overflow-hidden h-64">
+                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.038125433604!2d77.14207867540995!3d28.688537075628525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03dd46733c39%3A0x634a5f6c810452f3!2sD-333%2C%20Block%20D%2C%20Shakurpur%20Colony%2C%20Shakurpur%2C%20Delhi%2C%20110034!5e0!3m2!1sen!2sin!4v1721110000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+                &copy; 2024 Umeed Foundation. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Initialize AOS ---
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                offset: 100
+            });
+
+            const preloader = document.getElementById('preloader');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const pageContents = document.querySelectorAll('.page-content');
+            const header = document.getElementById('header');
+            const mainContent = document.getElementById('main-content');
+            const scrollToTopBtn = document.getElementById('scroll-to-top');
+            
+            // --- Dropdown Logic ---
+            const programmesDropdownBtn = document.getElementById('programmes-dropdown-btn');
+            const programmesDropdown = document.getElementById('programmes-dropdown');
+            const mobileProgrammesBtn = document.getElementById('mobile-programmes-btn');
+            const mobileProgrammesSubmenu = document.getElementById('mobile-programmes-submenu');
+
+            programmesDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                programmesDropdown.classList.toggle('hidden');
+            });
+            
+            mobileProgrammesBtn.addEventListener('click', () => {
+                mobileProgrammesSubmenu.classList.toggle('hidden');
+            });
+
+            // --- Layout Adjustment for Fixed Header ---
+            function adjustLayout() {
+                if (!header || !mainContent) return;
+                
+                header.style.top = '0px';
+
+                const headerHeight = header.offsetHeight;
+                mainContent.style.paddingTop = `${headerHeight}px`;
+
+                document.documentElement.style.scrollPaddingTop = `${headerHeight}px`;
+            }
+            
+            window.addEventListener('load', () => {
+                adjustLayout();
+
+                // --- Preloader Logic ---
+                setTimeout(() => {
+                    preloader.classList.add('loaded');
+                }, 1500); 
+            });
+
+            window.addEventListener('resize', adjustLayout);
+
+            // --- Mobile Menu Toggle ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // --- Single Page Navigation Logic ---
+            const switchPage = (targetId) => {
+                pageContents.forEach(page => {
+                    page.classList.add('hidden-page');
+                });
+                
+                const targetPage = document.getElementById(targetId + '-page');
+                if(targetPage){
+                    targetPage.classList.remove('hidden-page');
+                }
+
+                // Update active link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    const linkHref = link.getAttribute('href');
+                    if(linkHref === '#' + targetId) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Handle active state for dropdown parent
+                const programmesBtn = document.getElementById('programmes-dropdown-btn');
+                if (targetId.includes('gurukul')) {
+                    programmesBtn.classList.add('active');
+                } else {
+                    programmesBtn.classList.remove('active');
+                }
+
+
+                window.scrollTo(0, 0);
+                mobileMenu.classList.add('hidden'); // Close mobile menu on navigation
+                programmesDropdown.classList.add('hidden'); // Close dropdown on navigation
+
+
+                // Refresh AOS after page switch to recalculate element positions
+                setTimeout(() => {
+                    AOS.refresh();
+                }, 100);
+            };
+
+            document.body.addEventListener('click', (e) => {
+                // Close dropdown if clicked outside
+                const programmesContainer = document.getElementById('programmes-dropdown-container');
+                if (programmesContainer && !programmesContainer.contains(e.target)) {
+                    programmesDropdown.classList.add('hidden');
+                }
+
+                const target = e.target.closest('.nav-link, .nav-link-btn');
+                if (target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = target.getAttribute('href').substring(1);
+                    if(targetId) { // Ensure targetId is not empty
+                        switchPage(targetId);
+                    }
+                }
+            });
+
+            // --- Scroll to Top Logic ---
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+            });
+
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // --- Impact Number Counter Animation ---
+            const impactSection = document.getElementById('impact-section');
+            const counters = document.querySelectorAll('.impact-number');
+            let animated = false;
+
+            const startCounter = () => {
+                if (animated) return;
+                animated = true;
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    let current = 0;
+                    const increment = target / 100;
+
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.innerText = `${Math.ceil(current).toLocaleString()}+`;
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = `${target.toLocaleString()}+`;
+                        }
+                    };
+                    updateCounter();
+                });
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        startCounter();
+                        observer.unobserve(impactSection);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            if(impactSection) {
+               observer.observe(impactSection);
+            }
+
+
+            // Initial page load
+            switchPage('home');
+        });
+    </script>
+</body>
+</html>
+
